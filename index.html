@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>USA Travel Atlas</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">USA Travel Atlas</p>
+          <h1>Track every state and national park on one interactive map.</h1>
+          <p class="hero-text">
+            Click a state to flood it with color. Click an NPS marker to mark a park as visited.
+            Hover any state or park to see its name.
+          </p>
+          <div class="hero-actions">
+            <button id="clear-all" class="ghost-button" type="button">Reset Progress</button>
+            <button id="save-pdf" class="primary-button" type="button">Save Map as PDF</button>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="stat-card">
+            <span class="stat-label">States Visited</span>
+            <strong id="states-progress">0 / 50</strong>
+            <div class="progress-bar"><span id="states-bar"></span></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Parks Visited</span>
+            <strong id="parks-progress">0 / 63</strong>
+            <div class="progress-bar"><span id="parks-bar"></span></div>
+          </div>
+          <div class="stat-card accent">
+            <span class="stat-label">Travel Footprint</span>
+            <strong id="all-progress">0 / 113</strong>
+            <p id="travel-level">Ready for the first pin.</p>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="toolbar">
+          <div class="segmented-control" role="tablist" aria-label="Map filter">
+            <button class="segment active" data-view="all" type="button">Show All</button>
+            <button class="segment" data-view="states" type="button">States</button>
+            <button class="segment" data-view="parks" type="button">Parks</button>
+          </div>
+
+          <label class="search-wrap">
+            <span class="sr-only">Search locations</span>
+            <input id="search-input" type="search" placeholder="Search a state or park..." />
+          </label>
+
+          <label class="toggle-wrap">
+            <input id="visited-only" type="checkbox" />
+            <span>Visited only</span>
+          </label>
+        </section>
+
+        <section class="map-panel">
+          <div class="map-header">
+            <div>
+              <p class="section-kicker">Interactive Map</p>
+              <h2>United States</h2>
+            </div>
+            <p id="map-caption" class="section-caption">
+              Real state boundaries are clickable, and park markers are placed on the matching map locations.
+            </p>
+          </div>
+
+          <div class="map-stage">
+            <div class="map-backdrop"></div>
+            <div id="us-map" class="us-map" aria-label="Interactive travel map"></div>
+            <div id="tooltip" class="map-tooltip" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="list-panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Browse</p>
+              <h2>Visited Index</h2>
+            </div>
+            <p id="results-caption" class="section-caption">Search and click from the list too.</p>
+          </div>
+
+          <div class="list-columns">
+            <div>
+              <div class="list-title-row">
+                <h3>States</h3>
+                <span id="states-caption" class="list-caption">0 visited</span>
+              </div>
+              <div id="states-grid" class="card-grid"></div>
+            </div>
+
+            <div>
+              <div class="list-title-row">
+                <h3>National Parks</h3>
+                <span id="parks-caption" class="list-caption">0 visited</span>
+              </div>
+              <div id="parks-grid" class="card-grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="card-template">
+      <button class="place-card" type="button">
+        <span class="place-type"></span>
+        <strong class="place-name"></strong>
+        <span class="place-meta"></span>
+      </button>
+    </template>
+
+    <script src="./vendor/d3.min.js"></script>
+    <script src="./vendor/topojson-client.min.js"></script>
+    <script src="./data/states-albers-10m.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
